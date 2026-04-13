@@ -1,0 +1,234 @@
+/* ================================================
+   STYLE.CSS GLOBAL - ÉCOLE PRIMAIRE LUMIÈRE
+   Couleurs : Bleu Marine #84a9c9  |  Belge #c8ad7f
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --bleu-marine: #84a9c9;
+    --belge: #c8ad7f;
+    --bleu-fonce: #2c5f7a;
+    --gris-fonce: #333333;
+    --light: #f8f9fa;
+    --blanc: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--gris-fonce);
+    background-color: var(--blanc);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--bleu-marine);
+    font-weight: 700;
+}
+
+/* ====================== NAVBAR ====================== */
+.navbar {
+    background-color: var(--bleu-fonce) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+    font-size: 1.95rem;
+    font-weight: 700;
+    color: var(--belge) !important;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    color: var(--blanc) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--belge) !important;
+}
+
+/* ====================== BOUTONS ====================== */
+.btn-primary {
+    background-color: var(--bleu-marine);
+    border-color: var(--bleu-marine);
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--belge);
+    border-color: var(--belge);
+    color: var(--bleu-fonce);
+    transform: translateY(-3px);
+}
+
+.btn-success {
+    background-color: var(--bleu-marine);
+    border-color: var(--bleu-marine);
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: #6b8ca8;
+    transform: translateY(-3px);
+}
+
+/* ====================== CAROUSELS ====================== */
+.carousel-caption h2 {
+    color: var(--blanc);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    font-weight: 700;
+}
+
+/* ====================== CARTES (À propos) ====================== */
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(132, 169, 201, 0.25);
+    transition: all 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 45px rgba(132, 169, 201, 0.35);
+}
+
+.card h3 {
+    color: var(--bleu-marine);
+    border-bottom: 4px solid var(--belge);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* ====================== NOS CLUBS - SCROLL INFINI HORIZONTAL ====================== */
+.marquee-container {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 0;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.marquee-wrapper {
+    display: flex;
+    animation: marquee 30s linear infinite;
+}
+
+.marquee-content {
+    display: flex;
+    gap: 2.5rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Pause au survol */
+.marquee-wrapper:hover {
+    animation-play-state: paused;
+}
+
+/* Animation de défilement infini */
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Style des clubs */
+.club-item {
+    text-align: center;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.club-item:hover {
+    transform: scale(1.08);
+}
+
+.club-item img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.club-item p {
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--bleu-marine);
+}
+
+/* ====================== TABLEAU ADMISSION ====================== */
+.table thead th {
+    background-color: var(--bleu-marine);
+    color: white;
+    font-weight: 600;
+    border: none;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(132, 169, 201, 0.07);
+}
+
+/* ====================== FOOTER ====================== */
+footer {
+    background-color: var(--bleu-fonce) !important;
+}
+
+footer h5 {
+    color: var(--belge);
+}
+
+footer a {
+    color: var(--belge) !important;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #a38b5f !important;
+    text-decoration: underline;
+}
+
+/* ====================== CONTACT ====================== */
+.list-group-item {
+    border-left: 6px solid var(--bleu-marine);
+}
+
+/* ====================== PAGE 404 ====================== */
+.error-number {
+    color: var(--bleu-marine);
+}
+
+.error-title {
+    color: var(--bleu-fonce);
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.65rem;
+    }
+    
+    .marquee-content {
+        gap: 1.8rem;
+    }
+    
+    .club-item img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .club-item p {
+        font-size: 0.95rem;
+    }
+}
